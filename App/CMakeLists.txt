@@ -335,6 +335,39 @@ if(ENABLE_FEAT_F4HWN_MENU_CAT AND NOT ENABLE_FEAT_F4HWN)
     message(FATAL_ERROR "ENABLE_FEAT_F4HWN_MENU_CAT requires ENABLE_FEAT_F4HWN.")
 endif()
 
+# ---- CHAT5R (text messaging, see ../spec/PROTOCOL.md) ----
+
+enable_feature(ENABLE_CHAT5R
+    app/chat5r.c
+    app/chat5r_rf.c
+    ui/chat5r.c
+)
+if(ENABLE_CHAT5R)
+    set(CHAT5R_CORE ${CMAKE_SOURCE_DIR}/../core)
+    if(NOT C5R_CALL)
+        set(C5R_CALL "N0CALL")
+    endif()
+    if(NOT DEFINED C5R_SSID)
+        set(C5R_SSID 1)
+    endif()
+    target_sources(App INTERFACE
+        ${CHAT5R_CORE}/c5r_golay.c
+        ${CHAT5R_CORE}/c5r_frame.c
+        ${CHAT5R_CORE}/c5r_huff.c
+        ${CHAT5R_CORE}/c5r_link.c
+        ${CHAT5R_CORE}/c5r_line.c
+    )
+    target_include_directories(App INTERFACE ${CHAT5R_CORE})
+    target_compile_definitions(App INTERFACE
+        C5R_COMBINE
+        "C5R_CALL=\"${C5R_CALL}\""
+        C5R_SSID=${C5R_SSID}
+        "C5R_PLATFORM=\"K1\""
+        "C5R_VERSION=\"0.1.0\""
+    )
+endif()
+enable_feature(ENABLE_C5R_PROBE)
+
 # ---- DEBUGGING ----
 
 enable_feature(ENABLE_AGC_SHOW_DATA)

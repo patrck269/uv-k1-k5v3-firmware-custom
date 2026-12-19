@@ -24,6 +24,9 @@
     #include "app/fm.h"
 #endif
 #include "app/uart.h"
+#ifdef ENABLE_CHAT5R
+    #include "c5r.h"
+#endif
 #ifdef ENABLE_AIRCOPY_UART
 #include "app/aircopy.h"
 #endif
@@ -787,8 +790,13 @@ bool UART_IsCommandAvailable(uint32_t Port)
 
         // Find 0xAB with iteration limit
         uint16_t searchLimit = ReadBufSize;
-        while ((*pReadPointer) != DmaLength && ReadBuf[*pReadPointer] != 0xABU && searchLimit--)
+        while ((*pReadPointer) != DmaLength && ReadBuf[*pReadPointer] != 0xABU && searchLimit--) {
+#if defined(ENABLE_CHAT5R) && defined(ENABLE_USB)
+            if (Port == UART_PORT_VCP)
+                c5r_line_rx(ReadBuf[*pReadPointer]);   // Chat5R host line protocol
+#endif
             *pReadPointer = DMA_INDEX((*pReadPointer), 1, ReadBufSize);
+        }
 
         if (searchLimit == 0)
         {

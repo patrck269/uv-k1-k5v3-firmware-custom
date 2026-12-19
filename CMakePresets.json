@@ -165,6 +165,23 @@
             }
         },
         {
+            "name": "Chat5R",
+            "inherits": "Fusion",
+            "cacheVariables": {
+                "ENABLE_CHAT5R": true,
+                "ENABLE_C5R_PROBE": false,
+                "ENABLE_FMRADIO": false,
+                "ENABLE_FEAT_F4HWN_QRCODE": false,
+                "ENABLE_FEAT_F4HWN_LOGO": false,
+                "ENABLE_FEAT_F4HWN_LOGO_SAV": false,
+                "ENABLE_FEAT_F4HWN_RESCUE_OPS": false,
+                "C5R_CALL": "N0CALL",
+                "C5R_SSID": "1",
+                "EDITION_STRING": "Chat5R",
+                "TARGET": "f4hwn.chat5r"
+            }
+        },
+        {
             "name": "Service",
             "inherits": "Fusion",
             "cacheVariables": {
@@ -190,6 +207,10 @@
         {
             "name": "Fusion",
             "configurePreset": "Fusion"
+        },
+        {
+            "name": "Chat5R",
+            "configurePreset": "Chat5R"
         },
         {
             "name": "Service",
