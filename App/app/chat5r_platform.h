@@ -17,12 +17,20 @@
 #include "driver/st7565.h"
 #include "driver/system.h"
 #include "driver/vcp.h"
+#include "frequencies.h"
 #include "functions.h"
 #include "misc.h"
 #include "radio.h"
 #include "settings.h"
 #include "ui/helper.h"
 #include "ui/ui.h"
+
+/* BK4829 FFSK registers. With the BK4819 values (0x3F03 / 0x0008) the BK4829 finds the sync
+ * only ~15% of the time. REG_58 bits 7:6 = 01 (undocumented) and the RX REG_59 preamble
+ * field at 16 bytes with sync length 4 (0x00F8) were found by sweeping on air:
+ * spec/phy-measurements.md. */
+#define C5R_REG58 0x3F43u
+#define C5R_REG59_RX 0x00F8u
 
 /* host line protocol goes to the USB-C virtual COM port */
 #define C5R_HOST_WRITE(s, n) VCP_Send((const uint8_t *)(s), (n))

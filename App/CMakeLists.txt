@@ -367,6 +367,9 @@ if(ENABLE_CHAT5R)
     )
 endif()
 enable_feature(ENABLE_C5R_PROBE)
+if(ENABLE_C5R_PROBE)
+    target_compile_definitions(App INTERFACE ENABLE_C5R_STATS)
+endif()
 
 # ---- DEBUGGING ----
 
