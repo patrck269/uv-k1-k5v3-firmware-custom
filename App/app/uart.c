@@ -1102,6 +1102,40 @@ void UART_HandleCommand(uint32_t Port)
             break;
         }
 
+#ifdef ENABLE_CHAT5R
+        case 0x07C0: // Chat5R: install a user slot as the running firmware, from the host
+        {
+            // Data[0] slot (1..4), Data[2..5] timestamp. Equivalent to a plain flash:
+            // the multiboot marker is left alone, so the next boot adopts the new
+            // internal image as Main (slot 0 backup, settings bank 0) and loads the
+            // asset zone of slot 0, which the host writes beforehand.
+            if (pUART_Command->Header.Size < 6u) break;
+            uint8_t  slot = pUART_Command->Data[0];
+            uint32_t ts   = (uint32_t)pUART_Command->Data[2]
+                          | ((uint32_t)pUART_Command->Data[3] << 8)
+                          | ((uint32_t)pUART_Command->Data[4] << 16)
+                          | ((uint32_t)pUART_Command->Data[5] << 24);
+            uint8_t status = (ts != mb_port_timestamp(Port)) ? MB_ERR_AUTH
+                           : (slot == MB_SLOT_BACKUP || slot >= MB_SLOT_COUNT) ? MB_ERR_SLOT
+                           : MB_ValidateSlot(slot, NULL, NULL);
+            struct __attribute__((packed)) {
+                Header_t Header;
+                uint8_t  Slot;
+                uint8_t  Status;
+            } Reply;
+            Reply.Header.ID   = 0x07C1;
+            Reply.Header.Size = 2;
+            Reply.Slot        = slot;
+            Reply.Status      = status;
+            SendReply(Port, &Reply, sizeof(Reply));
+            if (status == MB_OK) {
+                SYSTEM_DelayMs(100);                 // let the reply leave
+                (void)MB_RestoreSlot(slot, NULL);    // validates again, reflashes, resets
+            }
+            break;
+        }
+#endif
+
         case 0x0728: // config reset: wipe the 64 KiB of a config bank (1..4)
         {
             if (pUART_Command->Header.Size < 6u) break;   // needs Data[0] bank + Data[2..5] timestamp
