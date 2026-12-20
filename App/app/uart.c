@@ -37,6 +37,7 @@
 #include "driver/crc.h"
 #include "driver/eeprom.h"
 #include "driver/gpio.h"
+#include "driver/system.h"
 
 #if defined(ENABLE_UART)
 #include "driver/uart.h"
