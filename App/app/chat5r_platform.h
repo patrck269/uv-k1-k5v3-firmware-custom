@@ -35,6 +35,10 @@
 #define C5R_REG58 0x3F43u
 #define C5R_REG59_RX 0x0090u
 
+/* Received audio from REG_6F<6:0>, which on the BK4829 falls with audio level (measured:
+ * silent carrier 56-76, tones and voice 8-20, no carrier 16-22 behind a closed squelch). */
+#define C5R_AF_ACTIVE(r6f) (((r6f) & 0x7Fu) < 40u)
+
 #define C5R_DCS(i) DCS_GetOption(i)
 
 /* host line protocol goes to the USB-C virtual COM port */
