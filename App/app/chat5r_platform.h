@@ -7,10 +7,12 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "py32f0xx.h"
 #include "c5r.h"
 #include "app/chat5r.h"
 #include "app/generic.h"
 #include "audio.h"
+#include "dcs.h"
 #include "driver/bk4819.h"
 #include "driver/bk4819-regs.h"
 #include "driver/keyboard.h"
@@ -21,6 +23,7 @@
 #include "functions.h"
 #include "misc.h"
 #include "radio.h"
+#include "scheduler.h"
 #include "settings.h"
 #include "ui/helper.h"
 #include "ui/ui.h"
@@ -31,6 +34,8 @@
  * spec/phy-measurements.md. */
 #define C5R_REG58 0x3F43u
 #define C5R_REG59_RX 0x0090u
+
+#define C5R_DCS(i) DCS_GetOption(i)
 
 /* host line protocol goes to the USB-C virtual COM port */
 #define C5R_HOST_WRITE(s, n) VCP_Send((const uint8_t *)(s), (n))
