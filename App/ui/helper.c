@@ -31,7 +31,6 @@ static const char gUiText[UI_TEXT_COUNT][UI_TEXT_SIZE] FW_ASSET = {
     [UI_TEXT_VFO_BAT_LOW]          = "BAT LOW",
     [UI_TEXT_VFO_TX_DISABLE]       = "TX DISABLE",
     [UI_TEXT_VFO_TIMEOUT]          = "TIMEOUT",
-    [UI_TEXT_VFO_VOLT_HIGH]        = "VOLT HIGH",
     [UI_TEXT_LOW_BATTERY]          = "LOW BATTERY",
     [UI_TEXT_SCAN_LIST]            = "SCAN LIST ",
     [UI_TEXT_TRIPLE_WATCH]         = "TRIPLE WATCH",

@@ -1234,9 +1234,6 @@ void RADIO_SetVfoState(VfoState_t State)
     if (State == VFO_STATE_NORMAL) {
         VfoState[0] = VFO_STATE_NORMAL;
         VfoState[1] = VFO_STATE_NORMAL;
-    } else if (State == VFO_STATE_VOLTAGE_HIGH) {
-        VfoState[0] = VFO_STATE_VOLTAGE_HIGH;
-        VfoState[1] = VFO_STATE_TX_DISABLE;
     } else {
         // 1of11
         const unsigned int vfo = (gEeprom.CROSS_BAND_RX_TX == CROSS_BAND_OFF) ? gEeprom.RX_VFO : gEeprom.TX_VFO;
@@ -1294,9 +1291,6 @@ void RADIO_PrepareTX(void)
     } else if (gBatteryDisplayLevel == 0) {
         // charge your battery !git co
         State = VFO_STATE_BAT_LOW;
-    } else if (gBatteryDisplayLevel > 6) {
-        // over voltage .. this is being a pain
-        State = VFO_STATE_VOLTAGE_HIGH;
     }
 #ifdef ENABLE_BYP_RAW_DEMODULATORS
     else if (gCurrentVfo->Modulation == MODULATION_BYP || gCurrentVfo->Modulation == MODULATION_RAW) {

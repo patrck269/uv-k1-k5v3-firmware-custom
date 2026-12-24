@@ -152,8 +152,7 @@ _Static_assert((int)VFO_STATE_NORMAL == (int)UI_TEXT_VFO_NORMAL &&
                (int)VFO_STATE_BUSY == (int)UI_TEXT_VFO_BUSY &&
                (int)VFO_STATE_BAT_LOW == (int)UI_TEXT_VFO_BAT_LOW &&
                (int)VFO_STATE_TX_DISABLE == (int)UI_TEXT_VFO_TX_DISABLE &&
-               (int)VFO_STATE_TIMEOUT == (int)UI_TEXT_VFO_TIMEOUT &&
-               (int)VFO_STATE_VOLTAGE_HIGH == (int)UI_TEXT_VFO_VOLT_HIGH,
+               (int)VFO_STATE_TIMEOUT == (int)UI_TEXT_VFO_TIMEOUT,
                "VFO state text mapping changed");
 
 #if defined(ENABLE_FEAT_F4HWN_SCAN_FASTER) && defined(ENABLE_FEAT_F4HWN_SCAN_RSSI)

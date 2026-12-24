@@ -829,15 +829,13 @@ static VfoState_t FOXHUNT_TxState(void)
         return VFO_STATE_TX_DISABLE;
     if (gBatteryDisplayLevel == 0)
         return VFO_STATE_BAT_LOW;
-    if (gBatteryDisplayLevel > 6)
-        return VFO_STATE_VOLTAGE_HIGH;
     if (gTxVfo->Modulation != MODULATION_FM)
         return VFO_STATE_TX_DISABLE;
     return VFO_STATE_NORMAL;
 }
 
 // Refuse feedback shown when a burst is barred: reuse the beacon screen layout and
-// the radio's own state label (e.g. "TX DISABLE" / "BAT LOW" / "VOLT HIGH"),
+// the radio's own state label (e.g. "TX DISABLE" / "BAT LOW"),
 // same font as the main screen, for a beat; the caller then waits through
 // a fresh idle gap before checking again.
 static void FOXHUNT_TxDeniedNotice(VfoState_t state)
