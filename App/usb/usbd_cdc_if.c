@@ -141,7 +141,9 @@ void usbd_cdc_acm_bulk_out(uint8_t ep, uint32_t nbytes)
             pointer += size;
         }
 
-        *rx_buf->write_pointer = pointer;
+        /* Wrapped here too: readers wait for their index (0 .. size - 1) to reach it, and one left
+         * at `size` made them run through the whole ring again. */
+        *rx_buf->write_pointer = pointer == rx_buf->size ? 0 : pointer;
     }
 
     /* setup next out ep read transfer */
